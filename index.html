@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiki del precio de la perfección</title>
+    
+    <style>
+        /* --- RESET Y BODY --- */
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #f4f4f4;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* --- CONTENEDOR MAESTRO (Evita que se estire) --- */
+        .contenedor-principal {
+            max-width: 1000px; /* Ancho máximo de la wiki */
+            margin: 0 auto;    /* Centrado */
+            width: 100%;
+        }
+
+        .wiki-title {
+            font-family: Georgia, serif;
+            font-weight: bold;
+            text-align: center;
+            color: #171717;
+            margin-bottom: 20px;
+            font-size: 2.2rem;
+        }
+
+        /* --- MENÚ DE PESTAÑAS --- */
+        .categories {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .category-btn {
+            background-color: #C5BE9F;
+            color: #171717;
+            border: 1px solid #A69E80;
+            font-family: Georgia, serif;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 8px 16px;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            box-shadow: 2px 3px 5px rgba(0, 0, 0, 0.20);
+        }
+
+        .category-btn:hover {
+            background-color: #AAA17D;
+            transform: translateY(-2px);
+        }
+
+        .category-btn.active {
+            background-color: #171717;
+            color: #C5BE9F;
+            box-shadow: inset 2px 2px 5px rgba(0,0,0,0.5);
+            transform: translateY(0);
+        }
+
+        /* --- SECCIONES --- */
+        .content-section {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .wiki-subtitle {
+            font-family: Georgia, serif;
+            font-weight: bold;
+            color: #171717;
+            border-bottom: 2px solid #A69E80;
+            padding-bottom: 5px;
+            margin-top: 30px;
+            font-size: 1.5rem;
+        }
+
+        /* --- GALERÍA BLINDADA --- */
+        .galeria-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 15px;
+            margin-bottom: 40px;
+        }
+
+        .personaje-link {
+            display: flex;
+            flex-direction: column;
+            align-items: center; /* Centra la foto y el texto */
+            text-decoration: none;
+            color: #171717;
+            font-family: Georgia, serif;
+            font-weight: 600;
+            transition: transform 0.25s ease;
+            width: 130px; /* Ancho fijo para cada tarjeta */
+        }
+        
+        .personaje-link:hover {
+            color: #817653;
+            transform: translateY(-4px);
+        }
+
+        /* REGLA DE ORO: Tamaño fijo antes de que la imagen cargue */
+        .personaje-retrato {
+            width: 130px;
+            height: 130px;
+            object-fit: cover;
+            border: 2px solid #A69E80;
+            border-radius: 6px;
+            box-shadow: 2px 3px 6px rgba(0, 0, 0, 0.25);
+            transition: box-shadow 0.25s ease;
+            background-color: #e0e0e0; /* Fondo gris si la imagen falla */
+        }
+
+        .personaje-link:hover .personaje-retrato {
+            box-shadow: 4px 5px 10px rgba(0, 0, 0, 0.35);
+        }
+
+        .personaje-link p {
+            margin-top: 8px;
+            text-align: center;
+            font-size: 0.95rem;
+            margin-bottom: 0;
+        }
+
+        /* --- TEXTOS (Historia / Mundo) --- */
+        .texto-wiki {
+            font-family: 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            font-size: 1rem;
+        }
+
+        .texto-wiki p {
+            margin-bottom: 15px;
+        }
+
+        /* --- BOTONES --- */
+        .btn-wiki {
+            background-color: #C5BE9F;
+            color: #171717;
+            border: 1px solid #A69E80;
+            font-family: Georgia, serif;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .btn-wiki:hover {
+            background-color: #AAA17D;
+            color: #000000;
+            transform: translateY(-2px);
+        }
+
+        .inicio-text {
+            text-align: center;
+            margin-top: 50px;
+            font-family: Georgia, serif;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="contenedor-principal">
+        
+        <h1 class="wiki-title">El Precio de la Perfección</h1>
+
+        <div class="categories">
+            <button class="category-btn" data-target="Personajes">Personajes</button>
+            <button class="category-btn" data-target="Historia">Historia</button>
+            <button class="category-btn" data-target="Mundo">Mundo</button>
+        </div>
+
+        <!-- SECCIÓN DE INICIO -->
+        <section id="Inicio" class="content-section active">
+            <div class="inicio-text">
+                <h2>Bienvenido a la Wiki</h2>
+                <p>Selecciona una categoría en el menú superior para comenzar a explorar.</p>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 1: PERSONAJES -->
+        <section id="Personajes" class="content-section">
+            
+            <h2 class="wiki-subtitle">Exterminadores: Rango A</h2>
+            <div class="galeria-grid">
+                <!-- Reiji -->
+                <a href="reiji.html" class="personaje-link">
+                    <img src="images/ReijiAnkura.jfif" class="personaje-retrato" alt="Reiji Ankura" />
+                    <p>Reiji Ankura</p>
+                </a>
+                
+                <!-- Kate -->
+                <a href="kate.html" class="personaje-link">
+                    <img src="images/KateShimimura.jfif" class="personaje-retrato" alt="Kate Shimimura" />
+                    <p>Kate Shimimura</p>
+                </a>
+                
+                <!-- Karen -->
+                <a href="karen.html" class="personaje-link">
+                    <img src="images/KarenOkinawa.jfif" class="personaje-retrato" alt="Karen Okinawa" />
+                    <p>Karen Okinawa</p>
+                </a>
+            </div>
+
+            <hr />
+            <h2 class="wiki-subtitle">Exterminadores: Rango B</h2>
+            <div class="galeria-grid">
+                <p style="color: #888; font-style: italic;">Próximamente...</p>
+            </div>
+
+            <hr />
+            <h2 class="wiki-subtitle">Aberrantes</h2>
+            <div class="galeria-grid">
+                <a href="#" class="personaje-link">
+                    <img src="images/personaje1.jpg" class="personaje-retrato" alt="Aberrante 1" />
+                    <p>Aberrante 1</p>
+                </a>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: HISTORIA -->
+        <section id="Historia" class="content-section">
+            <h2 class="wiki-subtitle" style="margin-top: 0;">Historia</h2>
+            
+            <div class="texto-wiki">
+                <h3 style="font-family: Georgia, serif;">¿Cómo empezó todo?</h3>
+                <hr />
+                <p>
+                    El inicio del caos se remonta a mediados del 2030, cuando la humanidad, luego de muchas pruebas, logró desarrollar al humano perfecto: un humano con capacidades físicas y mentales
+                    superiores al resto. Si bien nació como un niño años atrás, sus creadores lo hipnotizaron para que tuviera claro su cometido, ser 100% perfecto. Al ser un adolescente de 17 años
+                    (cerca del año 2032) se dio cuenta de algo: para ser perfecto necesitaba establecer una paz absoluta en todo el mundo. Con el pasar de los tiempos entendió algo, los humanos
+                    hacen imposible esta tarea, y entendió que para lograrlo debía eliminar a la raza humana. Y así fue como comenzó el caos.
+                </p>
+
+                <h3 style="font-family: Georgia, serif;">Cómo logró poner en marcha el caos</h3>
+                <hr />
+                <p>
+                    Por obvias razones entendió que solo no podría eliminar a toda la humanidad, ejércitos, armas, y otras cosas que los humanos tenían a su disposición, por lo que decidió desarrollar
+                    mutantes capaces de soportar balas, explosiones, armas blancas, etc. Mutantes que, por cruel que suene, eran personas inocentes transformadas en máquinas de matar. Este ser perfecto
+                    que se proclamaba un Dios del nuevo mundo fue nombrado así por los humanos: "Dios", reconociéndolo como una amenaza global por diferentes países, pero no pudieron hacer nada. 
+                    El caos comenzó y los humanos no supieron cómo reaccionar, y los mutantes, ahora llamados "aberrantes" por los humanos, comenzaron a eliminar a la raza humana, comenzando
+                    el inicio de la extinción de la humanidad y el inicio de una nueva era, en la que los humanos deben cooperar para sobrevivir, o perecer en el intento.
+                </p>
+
+                <h3 style="font-family: Georgia, serif;">El surgir de la Alianza y el cuerpo de Exterminadores</h3>
+                <hr />
+                <p>
+                    Durante el año 2040 las mayores fuerzas militares restantes y mentes del mundo se unieron para formar la Alianza, una organización dedicada a eliminar aberrantes con un solo objetivo:
+                    traer una nueva era de paz y prosperidad para la humanidad. Para lograr esto, la Alianza creó un cuerpo de exterminadores, un grupo de élite de humanos entrenados para eliminar a
+                    los aberrantes. Exterminadores que son entrenados, armados y modificados genéticamente para obtener habilidades superiores a las de un humano normal, y así poder combatir contra los
+                    aberrantes. El autoproclamado DIOS vio esto y actuó para nivelar la balanza, desarrollando a los aberrantes de clase Media/Alta, aberrantes con habilidades superiores a las de un
+                    aberrante normal (que ahora serían llamados clase baja), y así poder combatir contra los exterminadores, buscando y mejorando cada vez su ejército para eliminar a toda la humanidad.
+                    La alianza funcionó como un rayo de esperanza para la humanidad, resultando en que muchos humanos se unieran al cuerpo de exterminadores para combatir a Dios.
+                </p>
+            </div>
+            
+            <button onclick="document.getElementById('btn-inicio').click()" class="btn-wiki mt-3 mb-4">
+                Volver al inicio
+            </button>
+        </section>
+
+        <!-- SECCIÓN 3: MUNDO -->
+        <section id="Mundo" class="content-section">
+            <h2 class="wiki-subtitle" style="margin-top: 0;">Geografía y Mundo</h2>
+            <div class="texto-wiki">
+                <p>Proximamente</p>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const botones = document.querySelectorAll('.category-btn');
+            const secciones = document.querySelectorAll('.content-section');
+
+            botones.forEach(boton => {
+                boton.addEventListener('click', function() {
+                    botones.forEach(b => b.classList.remove('active'));
+                    secciones.forEach(s => s.classList.remove('active'));
+
+                    this.classList.add('active');
+                    const targetId = this.getAttribute('data-target');
+                    const targetSection = document.getElementById(targetId);
+                    if (targetSection) {
+                        targetSection.classList.add('active');
+                    }
+                });
+            });
+
+            // Detectar si venimos de una ficha con #Personajes
+            if (window.location.hash) {
+                const hash = window.location.hash.substring(1);
+                const botonDestino = document.querySelector(`.category-btn[data-target="${hash}"]`);
+                if (botonDestino) {
+                    botonDestino.click(); 
+                }
+            }
+        });
+    </script>
+</body>
+</html>

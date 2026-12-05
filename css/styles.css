@@ -1,0 +1,317 @@
+/* --- VARIABLES Y BODY --- */
+body {
+    background-color: #f4f4f4;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 20px;
+}
+
+.wiki-title {
+    font-family: Georgia, serif;
+    font-weight: bold;
+    text-align: center;
+    color: #171717;
+    margin-bottom: 20px;
+}
+
+.categories {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.category-btn {
+    background-color: #C5BE9F;
+    color: #171717;
+    border: 1px solid #A69E80;
+    font-family: Georgia, serif;
+    font-weight: 600;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    box-shadow: 2px 3px 5px rgba(0, 0, 0, 0.20);
+}
+
+.category-btn:hover {
+    background-color: #AAA17D;
+    transform: translateY(-2px);
+}
+
+.category-btn.active {
+    background-color: #171717;
+    color: #C5BE9F;
+    box-shadow: inset 2px 2px 5px rgba(0,0,0,0.5);
+    transform: translateY(0);
+}
+
+/* Secciones dinámicas */
+.content-section {
+    display: none; /* Ocultas por defecto */
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+.content-section.active {
+    display: block; /* Se muestra solo la activa */
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.wiki-subtitle {
+    font-family: Georgia, serif;
+    font-weight: bold;
+    color: #171717;
+    border-bottom: 2px solid #A69E80;
+    padding-bottom: 5px;
+    margin-top: 30px;
+}
+
+.personaje-link {
+    display: block;
+    text-decoration: none;
+    color: #171717;
+    font-family: Georgia, serif;
+    font-weight: 600;
+    text-align: left;
+    transition: transform 0.25s ease;
+}
+.personaje-link:hover {
+    color: #817653;
+    transform: translateY(-4px);
+    text-decoration: none;
+}
+.personaje-retrato {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border: 2px solid #A69E80;
+    border-radius: 6px;
+    box-shadow: 2px 3px 6px rgba(0, 0, 0, 0.25);
+    transition: box-shadow 0.25s ease;
+}
+.personaje-link:hover .personaje-retrato {
+    box-shadow: 4px 5px 10px rgba(0, 0, 0, 0.35);
+}
+.personaje-link p {
+    margin-top: 8px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+
+/* --- BOTONES WIKI --- */
+.btn-wiki {
+    background-color: #C5BE9F;
+    color: #171717;
+    border: 1px solid #A69E80;
+    font-family: Georgia, serif;
+    font-weight: 600;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.20);
+    box-shadow: 2px 3px 5px rgba(0, 0, 0, 0.20);
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 4px;
+}
+.btn-wiki:hover {
+    background-color: #AAA17D;
+    color: #000000;
+    border-color: #8F8768;
+    box-shadow: 3px 4px 7px rgba(0, 0, 0, 0.30);
+    transform: translateY(-2px);
+    text-decoration: none;
+}
+.btn-wiki:active {
+    transform: translateY(1px);
+    box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.20);
+}
+
+/* --- GALERÍA DE PERSONAJES --- */
+.personaje-link {
+    display: block;
+    text-decoration: none;
+    color: #171717;
+    font-family: Georgia, serif;
+    font-weight: 600;
+    text-align: left;
+    transition: transform 0.25s ease;
+}
+.personaje-link:hover {
+    color: #817653;
+    transform: translateY(-4px);
+    text-decoration: none;
+}
+.personaje-retrato {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border: 2px solid #A69E80;
+    border-radius: 6px;
+    box-shadow: 2px 3px 6px rgba(0, 0, 0, 0.25);
+    transition: box-shadow 0.25s ease;
+}
+.personaje-link:hover .personaje-retrato {
+    box-shadow: 4px 5px 10px rgba(0, 0, 0, 0.35);
+}
+.personaje-link p {
+    margin-top: 8px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* --- LAYOUT FICHA COMPACTA --- */
+.ficha-layout {
+    max-width: 1000px;
+    margin: 0 auto;
+    font-family: Georgia, serif;
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.ficha-header {
+    text-align: center;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #171717;
+    padding-bottom: 10px;
+}
+.ficha-header h1 {
+    margin: 0;
+    font-size: 2rem;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+.ficha-header p {
+    margin: 5px 0 0 0;
+    font-size: 1rem;
+    color: #555;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.basic-info-box {
+    border: 2px solid #171717;
+    padding: 15px;
+    margin-bottom: 25px;
+    background-color: #f9f9f9;
+}
+.basic-info-box h2 {
+    margin-top: 0;
+    font-size: 1.2rem;
+    border-bottom: 1px solid #A69E80;
+    padding-bottom: 5px;
+    margin-bottom: 15px;
+}
+.basic-info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px 20px;
+}
+.basic-info-grid p {
+    margin: 0;
+}
+
+.main-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+@media (max-width: 768px) {
+    .main-columns {
+        grid-template-columns: 1fr; /* Una columna en móviles */
+    }
+}
+
+.left-col, .right-col {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.sheet-section {
+    border: 1px solid #A69E80;
+    padding: 10px 15px;
+    border-radius: 4px;
+    background-color: #fff;
+}
+.sheet-section h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 1rem;
+    text-transform: uppercase;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 4px;
+    letter-spacing: 0.5px;
+}
+
+.stat-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 4px;
+}
+.stat-label-left {
+    flex: 1;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+.stat-label-right {
+    flex: 1;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: right;
+}
+
+.circle-row {
+    display: flex;
+    gap: 3px;
+    align-items: center;
+    margin: 0 5px;
+}
+.circle {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid #171717;
+    background-color: transparent;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+.stat-simple {
+    display: flex;
+    align-items: center;
+    margin-bottom: 4px;
+}
+.stat-simple .stat-label-left {
+    flex: 0 0 130px;
+}
+
+.health-checks {
+    margin-top: 10px;
+    font-size: 0.85rem;
+}
+.health-checks label {
+    margin-right: 15px;
+}
+
+.datos-grid-simple {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 5px;
+}
+
+.special-abilities {
+    margin-top: 10px;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+.special-abilities span {
+    display: inline-block;
+    border-bottom: 1px solid #171717;
+    width: 100%;
+    height: 1.2em;
+}
