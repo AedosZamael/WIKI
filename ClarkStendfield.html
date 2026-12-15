@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stendfield - Wiki</title>
+    
+    <style>
+        /* --- RESET Y BODY --- */
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { background-color: #f4f4f4; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 20px; }
+
+        /* --- BOTONES WIKI --- */
+        .btn-wiki { background-color: #C5BE9F; color: #171717; border: 1px solid #A69E80; font-family: Georgia, serif; font-weight: 600; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.20); box-shadow: 2px 3px 5px rgba(0, 0, 0, 0.20); transition: all 0.3s ease; text-decoration: none; display: inline-block; padding: 6px 14px; border-radius: 4px; cursor: pointer; margin-bottom: 15px; font-size: 0.9rem; }
+        .btn-wiki:hover { background-color: #AAA17D; color: #000000; border-color: #8F8768; box-shadow: 3px 4px 7px rgba(0, 0, 0, 0.30); transform: translateY(-2px); }
+
+        /* --- LAYOUT FICHA (Más compacta y lejana) --- */
+        .ficha-layout { max-width: 880px; margin: 0 auto; font-family: Georgia, serif; background-color: #ffffff; padding: 20px 25px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        
+        .ficha-header { text-align: center; margin-bottom: 20px; border-bottom: 2px solid #171717; padding-bottom: 8px; }
+        .ficha-header h1 { margin: 0; font-size: 1.8rem; letter-spacing: 2px; font-weight: bold; color: #171717; }
+        .ficha-header p { margin: 4px 0 0 0; font-size: 0.85rem; color: #555; font-weight: 600; letter-spacing: 1px; }
+
+        .basic-info-box { border: 2px solid #171717; padding: 12px 15px; margin-bottom: 20px; background-color: #f9f9f9; }
+        .basic-info-box h2 { margin-top: 0; font-size: 1.1rem; border-bottom: 1px solid #A69E80; padding-bottom: 4px; margin-bottom: 12px; color: #171717; }
+        .basic-info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px 15px; }
+        .basic-info-grid p { margin: 0; font-size: 0.85rem; }
+
+        /* --- COLUMNAS --- */
+        .main-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; align-items: start; }
+        @media (max-width: 768px) { .main-columns { grid-template-columns: 1fr; } }
+        .left-col, .right-col { display: flex; flex-direction: column; gap: 15px; }
+
+        .sheet-section { border: 1px solid #A69E80; padding: 10px 12px; border-radius: 4px; background-color: #fff; }
+        .sheet-section h3 { margin-top: 0; margin-bottom: 8px; font-size: 0.9rem; text-transform: uppercase; border-bottom: 1px solid #ccc; padding-bottom: 3px; letter-spacing: 0.5px; color: #171717; }
+
+        .stat-row { display: flex; align-items: center; margin-bottom: 3px; }
+        .stat-label-left { flex: 1; font-size: 0.8rem; font-weight: 600; }
+        .stat-label-right { flex: 1; font-size: 0.8rem; font-weight: 600; text-align: right; }
+        
+        .stat-simple { display: flex; align-items: center; margin-bottom: 3px; }
+        .stat-simple .stat-label-left { flex: 0 0 120px; }
+
+        /* EVITA EL SALTO VISUAL */
+        .stat-valor { display: inline-flex; min-height: 18px; align-items: center; }
+
+        /* CÍRCULOS MÁS PEQUEÑOS */
+        .circle-row { display: flex; gap: 2px; align-items: center; margin: 0 4px; }
+        .circle { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid #171717; background-color: transparent; box-sizing: border-box; flex-shrink: 0; }
+
+        .datos-grid-simple { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 3px; }
+        .health-checks { margin-top: 8px; font-size: 0.8rem; }
+        .health-checks label { margin-right: 10px; }
+        .special-abilities { margin-top: 10px; font-weight: bold; font-size: 0.8rem; }
+        .special-abilities span { display: inline-block; border-bottom: 1px solid #171717; width: 100%; height: 1em; }
+    </style>
+</head>
+<body>
+
+    <div style="max-width: 880px; margin: 0 auto;">
+        <a href="index.html#Personajes" class="btn-wiki">← Volver a personajes</a>
+    </div>
+
+    <div class="ficha-layout">
+        <header class="ficha-header">
+            <h1>Clark Stendfield</h1>
+            <p>HUMANO | EXTERMINADOR</p>
+        </header>
+
+        <div class="basic-info-box">
+            <h2>Información Básica</h2>
+            <div class="basic-info-grid">
+                <p><b>Nombre:</b> Clark Stendfield</p>
+                <p><b>Género:</b> Masculino</p>
+                <p><b>Edad:</b> 28 años</p>
+                <p><b>Estatura:</b> 179 cm</p>
+                <p><b>Peso:</b> 70 kg</p>
+                <p><b>Epíteto:</b> Heimdall</p>
+                <p><b>Nacimiento:</b> 10 de diciembre de 2047</p>
+            </div>
+        </div>
+
+        <div class="main-columns">
+            <!-- COLUMNA IZQUIERDA -->
+            <div class="left-col">
+                <div class="sheet-section">
+                    <h3>Rasgos Personales <small>(0-5)</small></h3>
+                    <div class="stat-simple"><span class="stat-label-left">Fuerza Física</span><span class="stat-valor" data-valor="3" data-max="5"></span></div>
+                    <div class="stat-simple"><span class="stat-label-left">Resistencia</span><span class="stat-valor" data-valor="3" data-max="5"></span></div>
+                    <div class="stat-simple"><span class="stat-label-left">Visión</span><span class="stat-valor" data-valor="5" data-max="5"></span></div>
+                    <div class="stat-simple"><span class="stat-label-left">Agilidad</span><span class="stat-valor" data-valor="4" data-max="5"></span></div>
+                    <div class="stat-simple"><span class="stat-label-left">Reacción</span><span class="stat-valor" data-valor="5" data-max="5"></span></div>
+                    <div class="stat-simple"><span class="stat-label-left">C.I.</span><span class="stat-valor" data-valor="3" data-max="5"></span></div>
+                    <div class="stat-simple"><span class="stat-label-left">Inteligencia Emocional</span><span class="stat-valor" data-valor="4" data-max="5"></span></div>
+                    <div class="stat-simple"><span class="stat-label-left">Paciencia</span><span class="stat-valor" data-valor="5" data-max="5"></span></div>
+                    <div class="stat-simple"><span class="stat-label-left">Intuición</span><span class="stat-valor" data-valor="5" data-max="5"></span></div>
+                    <div class="stat-simple"><span class="stat-label-left">Suerte</span><span class="stat-valor" data-valor="5" data-max="5"></span></div>
+                </div>
+
+                <div class="sheet-section">
+                    <h3>Estilo de Combate <small>(0-4)</small></h3>
+                    <div class="datos-grid-simple">
+                        <div class="stat-simple"><span class="stat-label-left">Adaptabilidad</span><span class="stat-valor" data-valor="4" data-max="4"></span></div>
+                        <div class="stat-simple"><span class="stat-label-left">Trabajo en equipo</span><span class="stat-valor" data-valor="4" data-max="4"></span></div>
+                        <div class="stat-simple"><span class="stat-label-left">Liderazgo</span><span class="stat-valor" data-valor="2" data-max="4"></span></div>
+                        <div class="stat-simple"><span class="stat-label-left">Ataque sorpresa</span><span class="stat-valor" data-valor="4" data-max="4"></span></div>
+                        <div class="stat-simple"><span class="stat-label-left">Actuar en solitario</span><span class="stat-valor" data-valor="1" data-max="4"></span></div>
+                        <div class="stat-simple"><span class="stat-label-left">Obediencia</span><span class="stat-valor" data-valor="3" data-max="4"></span></div>
+                        <div class="stat-simple"><span class="stat-label-left">Conflicto directo</span><span class="stat-valor" data-valor="1" data-max="4"></span></div>
+                    </div>
+                </div>
+
+                <div class="sheet-section">
+                    <h3>Estado Mental</h3>
+                    <div class="stat-row">
+                        <span class="stat-label-left">Estabilizar</span>
+                        <span class="stat-valor" data-valor="7" data-max="10"></span>
+                        <span class="stat-label-right">Colapso</span>
+                    </div>
+                </div>
+
+                <div class="sheet-section">
+                    <h3>Estado de Salud</h3>
+                    <div class="stat-simple"><span class="stat-label-left">Constitución</span><span class="stat-valor" data-valor="3" data-max="5"></span></div>
+                    <div class="stat-simple"><span class="stat-label-left">Inmunidad</span><span class="stat-valor" data-valor="1" data-max="5"></span></div>
+                    <div class="health-checks">
+                        <label>Enfermedad: <input type="checkbox" disabled /> No <input type="checkbox" checked disabled /> Sí</label>
+                    </div>
+					<p style="margin-bottom: 0px; font-size: 0.85rem;"> Taquipsiquia (Distorsión temporal por adrenalina)</p>
+                </div>
+
+                <div class="sheet-section">
+                    <h3>Logros de Exterminador</h3>
+                    <div class="stat-simple"><span class="stat-label-left">Bajas aberrantes (+80)</span><span class="stat-valor" data-valor="8" data-max="10"></span></div>
+                    <div class="stat-simple"><span class="stat-label-left">Misiones completadas (64)</span><span class="stat-valor" data-valor="4" data-max="5"></span></div>
+                    <p style="margin-bottom: 0px; font-size: 0.85rem;"><b>Reconocimiento:</b> tener una reacción de 0.09 ms, siendo levemente superior a los conductores de F1</p>
+                </div>
+
+                <div class="sheet-section">
+                    <h3>Indicadores Personales</h3>
+                    <div class="stat-simple"><span class="stat-label-left">Optimismo global</span><span class="stat-valor" data-valor="3.5" data-max="5"></span></div>
+                    <div class="stat-simple"><span class="stat-label-left">Empatía humana</span><span class="stat-valor" data-valor="5" data-max="5"></span></div>
+                    <div class="stat-simple"><span class="stat-label-left">Confianza futuro</span><span class="stat-valor" data-valor="4" data-max="5"></span></div>
+                </div>
+            </div>
+
+            <!-- COLUMNA DERECHA -->
+            <div class="right-col">
+                <div class="sheet-section">
+                    <h3>Carácter <small>(0-6)</small></h3>
+                    <div class="stat-row"><span class="stat-label-left">Optimismo</span><span class="stat-valor" data-valor="2" data-max="6"></span><span class="stat-label-right">Pesimismo</span></div>
+                    <div class="stat-row"><span class="stat-label-left">Confianza</span><span class="stat-valor" data-valor="1" data-max="6"></span><span class="stat-label-right">Autodesprecio</span></div>
+                    <div class="stat-row"><span class="stat-label-left">Amabilidad</span><span class="stat-valor" data-valor="1" data-max="6"></span><span class="stat-label-right">Frialdad</span></div>
+                    <div class="stat-row"><span class="stat-label-left">Debilidad</span><span class="stat-valor" data-valor="2" data-max="6"></span><span class="stat-label-right">Fortaleza</span></div>
+                    <div class="stat-row"><span class="stat-label-left">Educación</span><span class="stat-valor" data-valor="1" data-max="6"></span><span class="stat-label-right">Brutalidad</span></div>
+                    <div class="stat-row"><span class="stat-label-left">Seriedad</span><span class="stat-valor" data-valor="4" data-max="6"></span><span class="stat-label-right">Humor</span></div>
+                    <div class="stat-row"><span class="stat-label-left">Calma</span><span class="stat-valor" data-valor="1" data-max="6"></span><span class="stat-label-right">Rebeldía</span></div>
+                    <div class="stat-row"><span class="stat-label-left">Docilidad</span><span class="stat-valor" data-valor="4" data-max="6"></span><span class="stat-label-right">Extremo</span></div>
+                    <div class="stat-row"><span class="stat-label-left">Entusiasmo</span><span class="stat-valor" data-valor="5" data-max="6"></span><span class="stat-label-right">Desapego</span></div>
+                    <div class="stat-row"><span class="stat-label-left">Indecisión</span><span class="stat-valor" data-valor="6" data-max="6"></span><span class="stat-label-right">Decisión</span></div>
+                    <div class="stat-row"><span class="stat-label-left">Romanticismo</span><span class="stat-valor" data-valor="5" data-max="6"></span><span class="stat-label-right">Realismo</span></div>
+                    <div class="stat-row"><span class="stat-label-left">Justicia</span><span class="stat-valor" data-valor="2" data-max="6"></span><span class="stat-label-right">Maldad</span></div>
+                    <div class="stat-row"><span class="stat-label-left">Vigilancia</span><span class="stat-valor" data-valor="1" data-max="6"></span><span class="stat-label-right">Caótico</span></div>
+                </div>
+
+                <div class="sheet-section">
+                    <h3>Índice de Felicidad</h3>
+                    <div class="stat-simple"><span class="stat-label-left">Familia de origen</span><span class="stat-valor" data-valor="5" data-max="5"></span></div>
+                    <div class="stat-simple"><span class="stat-label-left">Amigos</span><span class="stat-valor" data-valor="2" data-max="5"></span></div>
+                    <div class="stat-simple"><span class="stat-label-left">Pareja</span><span class="stat-valor" data-valor="1" data-max="5"></span></div>
+                    <div class="stat-simple"><span class="stat-label-left">Economía</span><span class="stat-valor" data-valor="3.5" data-max="5"></span></div>
+                </div>
+
+                <div class="sheet-section">
+                    <h3>Percepción del Mundo</h3>
+                    <div class="stat-simple"><span class="stat-label-left">Tranquilidad</span><span class="stat-valor" data-valor="3" data-max="5"></span></div>
+                    <div class="stat-simple"><span class="stat-label-left">Rudo</span><span class="stat-valor" data-valor="2" data-max="5"></span></div>
+                    <div class="stat-simple"><span class="stat-label-left">Extravagante</span><span class="stat-valor" data-valor="5" data-max="5"></span></div>
+                </div>
+
+                <div class="sheet-section">
+                    <h3>Objetivo y Miedo</h3>
+                    <p style="margin-bottom: 4px; font-size: 0.85rem;"><b>Objetivo:</b> Demostrarle a quienes estan enfermos, que eso no es una debilidad</p>
+                    <p style="margin-bottom: 0px; font-size: 0.85rem;"><b>Miedo:</b> Que su enfermedad lo haga un estorbo</p>
+                </div>
+
+                <div class="sheet-section">
+                    <h3>Preferencias Personales</h3>
+                    <p style="margin-bottom: 4px; font-size: 0.85rem;"><b>Favoritos:</b>La meditación y observar cambios pequeños en el entorno</p>
+                    <p style="margin-bottom: 0px; font-size: 0.85rem;"><b>No le gusta:</b>Los pesimistas sin problemas medicos</p>
+                </div>
+
+                <div class="sheet-section">
+                    <h3>Percepción <small>(0-4)</small></h3>
+                    <div class="datos-grid-simple">
+                        <div class="stat-simple"><span class="stat-label-left">Temor</span><span class="stat-valor" data-valor="1" data-max="4"></span></div>
+                        <div class="stat-simple"><span class="stat-label-left">Esperanza</span><span class="stat-valor" data-valor="3" data-max="4"></span></div>
+                        <div class="stat-simple"><span class="stat-label-left">Cinismo</span><span class="stat-valor" data-valor="1" data-max="4"></span></div>
+                        <div class="stat-simple"><span class="stat-label-left">Justicia</span><span class="stat-valor" data-valor="4" data-max="4"></span></div>
+                        <div class="stat-simple"><span class="stat-label-left">Violencia</span><span class="stat-valor" data-valor="2" data-max="4"></span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function generarCirculos(valor, maximo) {
+            let html = '<div class="circle-row">';
+            for (let i = 1; i <= maximo; i++) {
+                if (valor >= i) {
+                    html += '<div class="circle" style="background-color: #171717;"></div>';
+                } else if (valor > i - 1) {
+                    let porcentaje = (valor - (i - 1)) * 100;
+                    html += `<div class="circle" style="background: linear-gradient(to right, #171717 ${porcentaje}%, transparent ${porcentaje}%);"></div>`;
+                } else {
+                    html += '<div class="circle"></div>';
+                }
+            }
+            html += '</div>';
+            return html;
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            const elementos = document.querySelectorAll('.stat-valor');
+            elementos.forEach(el => {
+                const valor = parseFloat(el.getAttribute('data-valor'));
+                const maximo = parseFloat(el.getAttribute('data-max'));
+                if (!isNaN(valor) && !isNaN(maximo)) {
+                    el.innerHTML = generarCirculos(valor, maximo);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
