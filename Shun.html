@@ -6,16 +6,13 @@
     <title>Shun Karami - Wiki</title>
     
     <style>
-        /* --- RESET Y BODY --- */
         * { box-sizing: border-box; }
         html { scroll-behavior: smooth; }
         body { background-color: #f4f4f4; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 20px; }
 
-        /* --- BOTONES WIKI --- */
         .btn-wiki { background-color: #C5BE9F; color: #171717; border: 1px solid #A69E80; font-family: Georgia, serif; font-weight: 600; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.20); box-shadow: 2px 3px 5px rgba(0, 0, 0, 0.20); transition: all 0.3s ease; text-decoration: none; display: inline-block; padding: 6px 14px; border-radius: 4px; cursor: pointer; margin-bottom: 15px; font-size: 0.9rem; }
         .btn-wiki:hover { background-color: #AAA17D; color: #000000; border-color: #8F8768; box-shadow: 3px 4px 7px rgba(0, 0, 0, 0.30); transform: translateY(-2px); }
 
-        /* --- LAYOUT FICHA --- */
         .ficha-layout { max-width: 880px; margin: 0 auto; font-family: Georgia, serif; background-color: #ffffff; padding: 20px 25px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
         
         .ficha-header { text-align: center; margin-bottom: 20px; border-bottom: 2px solid #171717; padding-bottom: 8px; }
@@ -27,7 +24,6 @@
         .basic-info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px 15px; }
         .basic-info-grid p { margin: 0; font-size: 0.85rem; }
 
-        /* --- COLUMNAS --- */
         .main-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; align-items: start; }
         @media (max-width: 768px) { .main-columns { grid-template-columns: 1fr; } }
         .left-col, .right-col { display: flex; flex-direction: column; gap: 15px; }
@@ -55,13 +51,13 @@
 <body>
 
     <div style="max-width: 880px; margin: 0 auto;">
-        <a href="index.html#Personajes" class="btn-wiki">← Volver a personajes</a>
+        <a href="index.html#Personajes" class="btn-wiki"> Volver a personajes </a>
     </div>
 
     <div class="ficha-layout">
         <header class="ficha-header">
             <h1>SHUN KARAMI</h1>
-            <p>HUMANO | EXTERMINADOR | RANGO A</p>
+            <p>HUMANO | EXTERMINADOR</p>
         </header>
 
         <div class="basic-info-box">
@@ -78,7 +74,6 @@
         </div>
 
         <div class="main-columns">
-            <!-- COLUMNA IZQUIERDA -->
             <div class="left-col">
                 <div class="sheet-section">
                     <h3>Rasgos Personales <small>(0-5)</small></h3>
@@ -143,7 +138,6 @@
                 </div>
             </div>
 
-            <!-- COLUMNA DERECHA -->
             <div class="right-col">
                 <div class="sheet-section">
                     <h3>Carácter <small>(0-6)</small></h3>
@@ -171,7 +165,7 @@
                 </div>
 
                 <div class="sheet-section">
-                    <h3>Percepción del Mundo</h3>
+                    <h3>Percepción personal</h3>
                     <div class="stat-simple"><span class="stat-label-left">Tranquilidad</span><span class="stat-valor" data-valor="2.5" data-max="5"></span></div>
                     <div class="stat-simple"><span class="stat-label-left">Rudo</span><span class="stat-valor" data-valor="3" data-max="5"></span></div>
                     <div class="stat-simple"><span class="stat-label-left">Extravagante</span><span class="stat-valor" data-valor="2" data-max="5"></span></div>
@@ -190,7 +184,7 @@
                 </div>
 
                 <div class="sheet-section">
-                    <h3>Percepción (Gráfica 2) <small>(0-4)</small></h3>
+                    <h3>Percepción del mundo<small>(0-4)</small></h3>
                     <div class="datos-grid-simple">
                         <div class="stat-simple"><span class="stat-label-left">Temor</span><span class="stat-valor" data-valor="3" data-max="4"></span></div>
                         <div class="stat-simple"><span class="stat-label-left">Esperanza</span><span class="stat-valor" data-valor="3" data-max="4"></span></div>

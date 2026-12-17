@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aberrante: Emisario de Dios</title>
+    
+    <style>
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { 
+            background-color: #2b161b; /* Rojo muy oscuro / negro sanguíneo */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            margin: 0; 
+            padding: 20px; 
+        }
+
+        .btn-wiki { 
+            background-color: #591c24; 
+            color: #f5e6e8; 
+            border: 1px solid #8f2d39; 
+            font-family: Georgia, serif; 
+            font-weight: 600; 
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5); 
+            box-shadow: 2px 3px 5px rgba(0, 0, 0, 0.4); 
+            transition: all 0.3s ease; 
+            text-decoration: none; 
+            display: inline-block; 
+            padding: 6px 14px; 
+            border-radius: 4px; 
+            cursor: pointer; 
+            margin-bottom: 15px; 
+            font-size: 0.9rem; 
+        }
+        .btn-wiki:hover { 
+            background-color: #7a2630; 
+            color: #ffffff; 
+            transform: translateY(-2px); 
+        }
+
+        .ficha-layout { 
+            max-width: 880px; 
+            margin: 0 auto; 
+            font-family: Georgia, serif; 
+            background-color: #422328; /* Rojo oscuro para contraste */
+            padding: 20px 25px; 
+            border-radius: 8px; 
+            box-shadow: 0 6px 25px rgba(0,0,0,0.6); 
+            border: 2px solid #8a2e3a;
+        }
+        
+        .ficha-header { 
+            text-align: center; 
+            margin-bottom: 20px; 
+            border-bottom: 2px solid #8a2e3a; 
+            padding-bottom: 8px; 
+        }
+        .ficha-header h1 { 
+            margin: 0; 
+            font-size: 1.8rem; 
+            letter-spacing: 2px; 
+            font-weight: bold; 
+            color: #f9d6da; 
+            text-transform: uppercase;
+            text-shadow: 0 0 8px rgba(255, 50, 50, 0.5);
+        }
+        .ficha-header p { 
+            margin: 4px 0 0 0; 
+            font-size: 0.9rem; 
+            color: #e68a95; 
+            font-weight: 700; 
+            letter-spacing: 1px; 
+            text-transform: uppercase;
+        }
+
+        .basic-info-box { 
+            border: 2px solid #8a2e3a; 
+            padding: 12px 15px; 
+            margin-bottom: 20px; 
+            background-color: #592c33; 
+            border-radius: 4px;
+        }
+        .basic-info-box h2 { 
+            margin-top: 0; 
+            font-size: 1.1rem; 
+            border-bottom: 1px solid #a64b58; 
+            padding-bottom: 4px; 
+            margin-bottom: 12px; 
+            color: #f9d6da; 
+        }
+        .basic-info-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); 
+            gap: 8px 15px; 
+        }
+        .basic-info-grid p { margin: 0; font-size: 0.85rem; color: #f2dfe1; }
+
+        .main-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; align-items: start; }
+        @media (max-width: 768px) { .main-columns { grid-template-columns: 1fr; } }
+        .left-col, .right-col { display: flex; flex-direction: column; gap: 15px; }
+
+        .sheet-section { 
+            border: 1px solid #8a2e3a; 
+            padding: 10px 12px; 
+            border-radius: 4px; 
+            background-color: #30191d; 
+        }
+        .sheet-section h3 { 
+            margin-top: 0; 
+            margin-bottom: 8px; 
+            font-size: 0.9rem; 
+            text-transform: uppercase; 
+            border-bottom: 1px solid #8a2e3a; 
+            padding-bottom: 3px; 
+            letter-spacing: 0.5px; 
+            color: #f9d6da; 
+            font-family: Georgia, serif;
+        }
+
+        .stat-simple { display: flex; align-items: center; margin-bottom: 6px; }
+        .stat-simple .stat-label-left { flex: 0 0 140px; font-size: 0.85rem; font-weight: 600; color: #f2dfe1; font-family: Georgia, serif; }
+
+        .stat-valor { display: inline-flex; min-height: 18px; align-items: center; }
+
+        .circle-row { display: flex; gap: 3px; align-items: center; margin: 0 4px; }
+        .circle { 
+            width: 12px; 
+            height: 12px; 
+            border-radius: 50%; 
+            border: 1.5px solid #f9d6da; 
+            background-color: transparent; 
+            box-sizing: border-box; 
+            flex-shrink: 0; 
+        }
+
+        .peligro-extremo .circle {
+            width: 22px;
+            height: 22px;
+            border: 2.5px solid #ff4d5a;
+            box-shadow: 0 0 6px rgba(255, 77, 90, 0.7);
+        }
+
+        .lore-text {
+            font-family: Georgia, serif;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            color: #f2dfe1;
+            margin: 0;
+        }
+        .lore-text b { color: #ffffff; }
+
+        .recomendacion-box {
+            font-family: Georgia, serif;
+            border-left: 4px solid #b83240;
+            background-color: #4d2128;
+            padding: 8px 10px;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .lista-rasgos {
+            margin: 0;
+            padding-left: 18px;
+            font-family: Georgia, serif;
+            font-size: 0.85rem;
+            color: #f2dfe1;
+            line-height: 1.5;
+        }
+        .lista-rasgos li { margin-bottom: 4px; }
+        .lista-rasgos b { color: #ffffff; }
+    </style>
+</head>
+<body>
+
+    <div style="max-width: 880px; margin: 0 auto;">
+        <a href="index.html#Personajes" class="btn-wiki"> Volver a personajes</a>
+    </div>
+
+    <div class="ficha-layout">
+        <header class="ficha-header">
+            <h1>Shiva</h1>
+            <p>Emisario, Nivel de peligrosidad Extremo</p>
+        </header>
+
+        <div class="basic-info-box">
+            <h2>Información Básica</h2>
+            <div class="basic-info-grid">
+                <p><b>Rasgo distintivo:</b> Pupila en forma de tridente y Hikaes en su cuerpo</p>
+                <p><b>Tamaño:</b> 1.80 cm aproximadamente</p>
+                <p><b>Peso:</b> 90 kg aproximadamente</p>
+                <p><b>Origen:</b> Aberrante directamente desarrollado por Dios</p>
+            </div>
+        </div>
+
+        <div class="main-columns">
+            <div class="left-col">
+                <div class="sheet-section">
+                    <h3>Estadísticas del Aberrante</h3>
+                    
+                    <div class="stat-simple">
+                        <span class="stat-label-left">Nivel de peligrosidad</span>
+                        <!-- Círculos grandes mediante la clase peligro-extremo -->
+                        <span class="stat-valor peligro-extremo" data-valor="10" data-max="10"></span>
+                    </div>
+                    <div class="stat-simple">
+                        <span class="stat-label-left">Fuerza Física</span>
+                        <span class="stat-valor" data-valor="5" data-max="5"></span>
+                    </div>
+                    <div class="stat-simple">
+                        <span class="stat-label-left">Velocidad</span>
+                        <span class="stat-valor" data-valor="5" data-max="5"></span>
+                    </div>
+                    <div class="stat-simple">
+                        <span class="stat-label-left">Agresividad</span>
+                        <span class="stat-valor" data-valor="4.5" data-max="5"></span>
+                    </div>
+                    <div class="stat-simple">
+                        <span class="stat-label-left">Inteligencia</span>
+                        <span class="stat-valor" data-valor="5" data-max="5"></span>
+                    </div>
+                </div>
+
+                <div class="sheet-section">
+                    <h3>Puntos Débiles</h3>
+                    <ul class="lista-rasgos">
+                        <li><b>Arrogancia:</b> El único posible es su arrogancia, ya se demostró que eso le costó sus manos</li>
+                    </ul>
+                </div>
+
+                <div class="sheet-section">
+                    <h3>Nivel de Amenaza para civiles</h3>
+                    <p class="lore-text">
+                        <b>Exterminio total:</b> Fácilmente podría acabar con una ciudad él solo
+                    </p>
+                </div>
+            </div>
+
+            <div class="right-col">
+                <div class="sheet-section">
+                    <h3>Comportamiento y Contexto</h3>
+                    <p class="lore-text">
+                        Se ha visto muy poco, pero suele jugar con sus presas hasta el punto de hacerlas sufrir antes de acabar con ellas. Es único, nunca se ha visto otro aberrante igual a este; posee 4 brazos y Hikaes que funcionan como un escudo y no simple decoración. Es un aberrante completamente diferente al resto
+                    </p>
+                </div>
+
+                <div class="sheet-section recomendacion-box">
+                    <h3>Recomendaciones para Enfrentarlos</h3>
+                    <ul class="lista-rasgos">
+                        <li><b>Nunca enfrentar:</b> Solo un equipo apto de rangos S podría eliminarlo... aunque alguien desconocido demostró lo contrario</li>
+                    </ul>
+                </div>
+
+                <div class="sheet-section">
+                    <h3>Notas de la Alianza</h3>
+                    <p class="lore-text">
+                        Es uno de los 7 Emisarios de Dios, es en <b>Extremo peligroso</b> y eliminarlo es prioridad. No se sabe su ubicación aproximada, pero en caso de verlo a lo lejos reza porque no te vea
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function generarCirculos(valor, maximo) {
+            let html = '<div class="circle-row">';
+            for (let i = 1; i <= maximo; i++) {
+                if (valor >= i) {
+                    html += '<div class="circle" style="background-color: #ff4d5a;"></div>'; // Relleno rojo brillante
+                } else if (valor > i - 1) {
+                    let porcentaje = (valor - (i - 1)) * 100;
+                    html += `<div class="circle" style="background: linear-gradient(to right, #ff4d5a ${porcentaje}%, transparent ${porcentaje}%);"></div>`;
+                } else {
+                    html += '<div class="circle"></div>';
+                }
+            }
+            html += '</div>';
+            return html;
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            const elementos = document.querySelectorAll('.stat-valor');
+            elementos.forEach(el => {
+                const valor = parseFloat(el.getAttribute('data-valor'));
+                const maximo = parseFloat(el.getAttribute('data-max'));
+                if (!isNaN(valor) && !isNaN(maximo)) {
+                    el.innerHTML = generarCirculos(valor, maximo);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", function() {
     
-    //LÓGICA DE LAS PESTAÑAS---
+    //Lógica para las pestañas
     const botones = document.querySelectorAll('.category-btn');
     const secciones = document.querySelectorAll('.content-section');
 
@@ -22,12 +22,12 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     });
 
-    // Activar la primera pestaña (Personajes) por defecto
+    // Mostrar la pestaña de personajes por defecto
     if(botones.length > 0) {
         botones[0].click();
     }
 
-    //LÓGICA PARA DIBUJAR LOS CÍRCULOS ---
+    //Logica para dibujar circulos de las caracteristicas
     const elementosEstadisticas = document.querySelectorAll('.stat-valor');
     elementosEstadisticas.forEach(el => {
         const valor = parseFloat(el.getAttribute('data-valor'));

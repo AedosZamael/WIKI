@@ -6,7 +6,7 @@
     <title>Wiki del precio de la perfección</title>
     
     <style>
-        /* --- RESET Y BODY --- */
+        /* Reset y body */
         * { box-sizing: border-box; }
         body {
             background-color: #f4f4f4;
@@ -16,7 +16,7 @@
             overflow-x: hidden;
         }
 
-        /* CONTENEDOR CENTRAL (Ni muy ancho, ni muy angosto) */
+        /* Ajustes del contenedor*/
         .contenedor-principal {
             max-width: 1050px;
             margin: 0 auto;
@@ -24,7 +24,7 @@
             width: 100%;
         }
 
-        /* TÍTULO MÁS GRANDE Y CON PRESENCIA */
+        /* Ajustes del titulo */
         .wiki-title {
             font-family: Georgia, serif;
             font-weight: bold;
@@ -35,7 +35,7 @@
             text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
         }
 
-        /* --- MENÚ DE PESTAÑAS MÁS GRANDE --- */
+        /*Ajuste de las pestañas*/
         .categories {
             display: flex;
             justify-content: center;
@@ -60,12 +60,12 @@
         .category-btn:hover { background-color: #AAA17D; transform: translateY(-2px); }
         .category-btn.active { background-color: #171717; color: #C5BE9F; box-shadow: inset 2px 2px 5px rgba(0,0,0,0.5); transform: translateY(0); }
 
-        /* --- SECCIONES --- */
+        /* Secciones */
         .content-section { display: none; animation: fadeIn 0.4s ease-in-out; }
         .content-section.active { display: block; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* SUBTÍTULOS MÁS GRANDES */
+        /* Ajustes de los subtitulos */
         .wiki-subtitle {
             font-family: Georgia, serif;
             font-weight: bold;
@@ -76,7 +76,7 @@
             font-size: 1.8rem;
         }
 
-        /* --- GALERÍA (Fotos más grandes) --- */
+        /* Ajustes de la galeria de iconos */
         .galeria-grid {
             display: grid;
             grid-template-columns: repeat(8, 1fr);  /* 8 columnas */
@@ -119,7 +119,7 @@
             margin-bottom: 0;
         }
 
-        /* --- TEXTOS (Más legibles) --- */
+        /* Ajustes para los textos */
         .texto-wiki {
             font-family: 'Segoe UI', sans-serif;
             line-height: 1.7;
@@ -130,7 +130,7 @@
         .texto-wiki p { margin-bottom: 20px; }
         .texto-wiki h3 { font-size: 1.4rem; margin-top: 25px; }
 
-        /* --- BOTONES --- */
+        /* Botones */
         .btn-wiki {
             background-color: #C5BE9F;
             color: #171717;
@@ -155,7 +155,7 @@
             font-size: 1.2rem;
         }
 
-        /* --- IMAGEN DEL MAPA NORMAL --- */
+        /* Mapa normal*/
         .mapa-clickable {
             width: 100%;
             max-height: calc(100vh - 180px); /* Ajusta al alto de la pantalla */
@@ -172,7 +172,7 @@
             transform: scale(1.01); /* Pequeño efecto al pasar el ratón */
         }
 
-        /* --- ESTILO CUANDO ESTÁ EN PANTALLA COMPLETA --- */
+        /* Mapa completo */
         .mapa-clickable:fullscreen {
             object-fit: contain;
             width: 100vw;
@@ -182,7 +182,7 @@
             border-radius: 0;
         }
 		
-		        /* --- MARCADORES EN EL MAPA --- */
+		/* Marcadores del mapa*/
         .mapa-contenedor {
             position: relative;
             display: inline-block;
@@ -191,7 +191,7 @@
             margin: 15px auto;
         }
 
-        /* Quitamos la sombra y el efecto de zoom al mapa para que no moleste */
+        /* Quitar efectos innecesarios del mapa*/
         .mapa-clickable {
             width: 100%;
             display: block;
@@ -219,7 +219,7 @@
             box-shadow: 0 0 15px rgba(255,0,0,0.8);
         }
 
-        /* --- VENTANA MODAL (Descripción del lugar) --- */
+        /* Descripción del lugar*/
         .modal-mapa {
             display: none; /* Oculto por defecto */
             position: fixed;
@@ -285,7 +285,7 @@
             <button class="category-btn" data-target="Mundo">Mundo</button>
         </div>
 
-        <!-- SECCIÓN DE INICIO -->
+        <!-- Sección de inicio -->
         <section id="Inicio" class="content-section active">
             <div class="inicio-text">
                 <h2>Bienvenido a la Wiki</h2>
@@ -293,24 +293,21 @@
             </div>
         </section>
 
-        <!-- SECCIÓN 1: PERSONAJES -->
+        <!-- Personajes -->
         <section id="Personajes" class="content-section">
             
             <h2 class="wiki-subtitle">Exterminadores: Rango A</h2>
             <div class="galeria-grid">
-                <!-- Reiji -->
                 <a href="reiji.html" class="personaje-link">
                     <img src="images/ReijiAnkura.jpg" class="personaje-retrato" alt="Reiji Ankura" />
                     <p>Reiji Ankura</p>
                 </a>
                 
-                <!-- Kate -->
                 <a href="kate.html" class="personaje-link">
                     <img src="images/KateShimimura.jpg" class="personaje-retrato" alt="Kate Shimimura" />
                     <p>Kate Shimimura</p>
                 </a>
                 
-                <!-- Karen -->
                 <a href="karen.html" class="personaje-link">
                     <img src="images/KarenOkinawa.jpg" class="personaje-retrato" alt="Karen Okinawa" />
                     <p>Karen Okinawa</p>
@@ -431,14 +428,29 @@
             <hr />
             <h2 class="wiki-subtitle">Aberrantes</h2>
             <div class="galeria-grid">
-                <a href="#" class="personaje-link">
-                    <img src="images/personaje1.jpg" class="personaje-retrato" alt="Aberrante 1" />
-                    <p>Aberrante 1</p>
+                <a href="ClaseBaja.html" class="personaje-link">
+                    <img src="images/ClaseBaja.jpg" class="personaje-retrato" alt="Clase baja" />
+                    <p>Aberrante clase baja</p>
+                </a>
+				
+				<a href="ClaseMedia.html" class="personaje-link">
+                    <img src="images/ClaseMedia.jpg" class="personaje-retrato" alt="Clase Media" />
+                    <p>Aberrante clase Media</p>
+                </a>
+				
+				<a href="ClaseAlta.html" class="personaje-link">
+                    <img src="images/ClaseAlta.jpg" class="personaje-retrato" alt="Clase Alta" />
+                    <p>Aberrante clase Alta</p>
+                </a>
+				
+				<a href="Shiva.html" class="personaje-link">
+                    <img src="images/Shiva.jfif" class="personaje-retrato" alt="Shiva" />
+                    <p>Shiva (Emisario de Dios)</p>
                 </a>
             </div>
         </section>
 
-        <!-- SECCIÓN 2: HISTORIA -->
+        <!-- Historia -->
         <section id="Historia" class="content-section">
             <h2 class="wiki-subtitle" style="margin-top: 0;">Historia</h2>
             
@@ -472,53 +484,78 @@
                     aberrante normal (que ahora serían llamados clase baja), y así poder combatir contra los exterminadores, buscando y mejorando cada vez su ejército para eliminar a toda la humanidad.
                     La alianza funcionó como un rayo de esperanza para la humanidad, resultando en que muchos humanos se unieran al cuerpo de exterminadores para combatir a Dios.
                 </p>
+				
+				<h3 style="font-family: Georgia, serif;">Arco #1: Iniciación</h3>
+                <hr />
+                <p>
+					Aquí se desarrollaron (de manera concisa) algunas misiones del grupo de protagonistas, Reiji, Karen, Claud y Kate, comandado por Carter, el Exterminador S con rango 4. Fueron asignados
+					a una misión en la que se enfrentarían a un aberrante clase Alta, sobreviviendo solamente porque Carter estaba ahí presente. Luego de momentos de paz, el grupo sería asignado a una nueva 
+					misión en la que Claud sería reemplazado por Shun, un exterminador que no suele seguir las reglas. Dicha misión la superarían sin pena ni gloria, enfrentándose a un grupo de Aberrantes clase media. 
+					Posteriormente, participarían en otra misión donde Karen y Reiji pelearían codo a codo, donde Reiji sufriría un corte en su ojo izquierdo a manos de una aberrante (dicho ojo luego sería reemplazado 
+					por un ojo biónico). Aquí es donde Reiji empezaría a recolectar ADN aberrante para un experimento propio, superando la misión solo con el percance de Reiji. Luego de esto, Reiji defendería a su hermana 
+					de Owen (un tipo que siempre quiere ser mejor que los demás), donde Reiji se daría cuenta de que su nuevo ojo mejora sus reflejos y visión.
+
+					Luego vendría la prueba de ascenso a rango A, donde los exterminadores de rango B deberían eliminar a un clase Alta por sí solos. Cada rango B sería acompañado por un rango S para evitar un percance mayor. 
+					Reiji y el rango S #6, Jack, se encontrarían con un Emisario de Dios, donde Jack, por estar al tanto de proteger a Reiji, no podría desempeñarse al máximo. Cuando todo parecía perdido para Reiji, 
+					aparecería un hombre encapuchado, al cual el Emisario decidió atacar, pero fue un gran error que le costó las manos (de las cuales Reiji recogería ADN). Luego de esto, Reiji se enfrentaría al clase Alta, 
+					al cual eliminaría por la mínima. Luego de estos eventos, se haría una ceremonia donde se anunciarían a los que aprobaron la prueba, indicando que había 2 rangos S que estaban dispuestos para 2 nuevos rangos A
+					, los cuales se seleccionarían mediante combates en campo abierto, presentando a cada rango A y S, y al Dragón Exterminador, alguien que está por encima de los rangos S.
+                </p>
+				
+				<h3 style="font-family: Georgia, serif;">Arco #2: El distrito Caligula</h3>
+                <hr />
+                <p>
+					Reiji, Kate y Karen, junto a Carter y un nuevo integrante llamado Terry, se dirigirían al distrito Caligula, un distrito abandonado por la Alianza porque sus humanos eran muy violentos e incontrolables. 
+					Esta vez, el objetivo del grupo es encontrar al Dr. Callaghan, con el cual se perdió comunicación hace un par de semanas. Llegando al distrito, se enfrentarían a algunas amenazas: grupos de hombres que buscan 
+					mujeres para su "diversión", niños que hacen lo posible para sobrevivir y un grupo de 4 aberrantes (3 clase media y 1 clase alta). Reiji rescataría y protegería a una chica ciega mientras pasaba la pelea. 
+					Durante esto, Reiji sin querer mataría a un humano usando fuerza excesiva... Coming Soon XD
+                </p>
             </div>
-            
-            <button onclick="document.getElementById('btn-inicio').click()" class="btn-wiki mt-3 mb-4">
-                Volver al inicio
-            </button>
+           
         </section>
 
-        <!-- SECCIÓN 3: MUNDO -->
+        <!-- Mundo -->
         <section id="Mundo" class="content-section">
             
             <div class="mapa-contenedor">
-                <!-- Tu imagen del mapa -->
                 <img src="images/Mapa.png" alt="Mapa del Mundo" class="mapa-clickable" onclick="Maximizar(this)" title="Haz clic para ver en pantalla completa">
                 
-                <!-- MARCADOR 1: Isla Yakihara -->
-                <!-- Ajusta el top y left para mover el círculo -->
-                <div class="hotspot" style="top: 23%; left: 10%;" 
+                <div class="hotspot" style="top: 24%; left: 10%;" 
                      data-titulo="Isla Yakihara" 
                      data-desc="Una isla remota, no se sabe como es, solo que esta ahí"></div>
 
-                <!-- MARCADOR 2: Distrito Akihabara -->
-                <div class="hotspot" style="top: 28%; left: 39.5%;" 
+                <div class="hotspot" style="top: 28%; left: 39.4%;" 
                      data-titulo="Distrito Akihabara" 
                      data-desc="El centro tecnologíco de la Alianza, protegido por un grupo de Exterminadores y otras defensas"></div>
 
-                <!-- MARCADOR 3: Distrito Calígula -->
-                <div class="hotspot" style="top: 60%; left: 32%;" 
+                <div class="hotspot" style="top: 63%; left: 31.6%;" 
                      data-titulo="Distrito Calígula" 
                      data-desc="Un distrito abandonado por la Alinza debido a la peligrosidad de los humanos que habitaban en ella"></div>
 
-                <!-- MARCADOR 4: Nuevo Edén -->
-                <div class="hotspot" style="top: 26%; left: 55%;" 
+                <div class="hotspot" style="top: 28%; left: 55%;" 
                      data-titulo="Nuevo Edén" 
                      data-desc="Un pueblo en el que los humanos que no pueden entrar a la Alianza pueden volver a tener una vida"></div>
 					 
-				<div class="hotspot" style="top: 47%; left: 49%;" 
+				<div class="hotspot" style="top: 50%; left: 49%;" 
                      data-titulo="Distrito central" 
                      data-desc="Distrito en el que se entrena al cuerpo de Exterminadores, es el centro de la mayoría de operaciones"></div>
 					 
 				<div class="hotspot" style="top: 60%; left: 62%;" 
-                     data-titulo="Distrito Calígula" 
-                     data-desc="Un distrito abandonado por la Alinza debido a la peligrosidad de los humanos que habitaban en ella"></div>
+                     data-titulo="Distrito Ejecutivo" 
+                     data-desc="El distrito donde estan los altos mandos de la Alianza, protegido fuertemente por armamento pesado, Exterminadores y Guardianes"></div>
+					 
+				<div class="hotspot" style="top: 39%; left: 65%;" 
+                     data-titulo="Parque del terror" 
+                     data-desc="Una residencia que fue abandonada por la rependina aparación de aberrantes clase media"></div>
+					 
+				<div class="hotspot" style="top: 22.5%; left: 93%;" 
+                     data-titulo="La costa" 
+                     data-desc="Costa maritima mas allá de los dominios de la Alianza, no se recomienda ir"></div>
             </div>
 
         </section>
 
-        <!-- VENTANA MODAL (Oculta al final del body) -->
+        <!-- Ventana modal que esta oculta al final del body-->
         <div id="modalMapa" class="modal-mapa">
             <div class="modal-contenido">
                 <span class="cerrar-modal" onclick="cerrarModal()">&times;</span>
@@ -568,20 +605,19 @@
                 elemento.msRequestFullscreen();
             }
         }
-		        // --- LÓGICA PARA EL MAPA INTERACTIVO ---
+		        // Logica para el mapa interactivo ---
         document.addEventListener("DOMContentLoaded", function() {
             const hotspots = document.querySelectorAll('.hotspot');
             const modal = document.getElementById('modalMapa');
             const modalTitulo = document.getElementById('modalTitulo');
             const modalDesc = document.getElementById('modalDesc');
 
-            // Al hacer clic en cada circulito
+            // Al hacer clic en cada marcador
             hotspots.forEach(hotspot => {
                 hotspot.addEventListener('click', function(e) {
-                    // e.stopPropagation() evita que al hacer clic en el circulito, se abra la pantalla completa
-                    e.stopPropagation(); 
+                    e.stopPropagation(); //Evita que al hacer click en el marcador se habra el mapa
                     
-                    // Obtener los datos del circulito
+                    // Obtener los datos de la ubicación
                     const titulo = this.getAttribute('data-titulo');
                     const desc = this.getAttribute('data-desc');
                     

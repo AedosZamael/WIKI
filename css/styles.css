@@ -1,4 +1,4 @@
-/* --- VARIABLES Y BODY --- */
+/* --- Variables y body --- */
 body {
     background-color: #f4f4f4;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -102,7 +102,7 @@ body {
 }
 
 
-/* --- BOTONES WIKI --- */
+/* Botones */
 .btn-wiki {
     background-color: #C5BE9F;
     color: #171717;
@@ -130,7 +130,7 @@ body {
     box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.20);
 }
 
-/* --- GALERÍA DE PERSONAJES --- */
+/* Galería de personajes*/
 .personaje-link {
     display: block;
     text-decoration: none;
@@ -162,7 +162,7 @@ body {
     text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
 }
 
-/* --- LAYOUT FICHA COMPACTA --- */
+/* Layaout de ficha compacta*/
 .ficha-layout {
     max-width: 1000px;
     margin: 0 auto;
@@ -222,7 +222,7 @@ body {
 }
 @media (max-width: 768px) {
     .main-columns {
-        grid-template-columns: 1fr; /* Una columna en móviles */
+        grid-template-columns: 1fr; /* Una columna para celulares */
     }
 }
 

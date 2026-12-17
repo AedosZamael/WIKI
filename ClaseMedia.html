@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aberrante: Clase Media</title>
+    
+    <style>
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { 
+            background-color: #b0a6bd; /* Morado grisáceo */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            margin: 0; 
+            padding: 20px; 
+        }
+
+        .btn-wiki { 
+            background-color: #9b8dae; 
+            color: #1f1629; 
+            border: 1px solid #6c5b82; 
+            font-family: Georgia, serif; 
+            font-weight: 600; 
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.2); 
+            box-shadow: 2px 3px 5px rgba(0, 0, 0, 0.25); 
+            transition: all 0.3s ease; 
+            text-decoration: none; 
+            display: inline-block; 
+            padding: 6px 14px; 
+            border-radius: 4px; 
+            cursor: pointer; 
+            margin-bottom: 15px; 
+            font-size: 0.9rem; 
+        }
+        .btn-wiki:hover { 
+            background-color: #84749b; 
+            color: #ffffff; 
+            transform: translateY(-2px); 
+        }
+
+        .ficha-layout { 
+            max-width: 880px; 
+            margin: 0 auto; 
+            font-family: Georgia, serif; 
+            background-color: #e6e0ec; /* Gris violáceo claro para contraste */
+            padding: 20px 25px; 
+            border-radius: 8px; 
+            box-shadow: 0 6px 20px rgba(0,0,0,0.25); 
+            border: 2px solid #4a3b5c;
+        }
+        
+        .ficha-header { 
+            text-align: center; 
+            margin-bottom: 20px; 
+            border-bottom: 2px solid #4a3b5c; 
+            padding-bottom: 8px; 
+        }
+        .ficha-header h1 { 
+            margin: 0; 
+            font-size: 1.8rem; 
+            letter-spacing: 2px; 
+            font-weight: bold; 
+            color: #2a1f36; 
+            text-transform: uppercase;
+        }
+        .ficha-header p { 
+            margin: 4px 0 0 0; 
+            font-size: 0.85rem; 
+            color: #5c4b70; 
+            font-weight: 600; 
+            letter-spacing: 1px; 
+            text-transform: uppercase;
+        }
+
+        .basic-info-box { 
+            border: 2px solid #4a3b5c; 
+            padding: 12px 15px; 
+            margin-bottom: 20px; 
+            background-color: #dcd4e6; 
+            border-radius: 4px;
+        }
+        .basic-info-box h2 { 
+            margin-top: 0; 
+            font-size: 1.1rem; 
+            border-bottom: 1px solid #7a688f; 
+            padding-bottom: 4px; 
+            margin-bottom: 12px; 
+            color: #2a1f36; 
+        }
+        .basic-info-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); 
+            gap: 8px 15px; 
+        }
+        .basic-info-grid p { margin: 0; font-size: 0.85rem; color: #22192b; }
+
+        .main-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; align-items: start; }
+        @media (max-width: 768px) { .main-columns { grid-template-columns: 1fr; } }
+        .left-col, .right-col { display: flex; flex-direction: column; gap: 15px; }
+
+        .sheet-section { 
+            border: 1px solid #7a688f; 
+            padding: 10px 12px; 
+            border-radius: 4px; 
+            background-color: #f4f1f7; 
+        }
+        .sheet-section h3 { 
+            margin-top: 0; 
+            margin-bottom: 8px; 
+            font-size: 0.9rem; 
+            text-transform: uppercase; 
+            border-bottom: 1px solid #b8acc7; 
+            padding-bottom: 3px; 
+            letter-spacing: 0.5px; 
+            color: #2a1f36; 
+            font-family: Georgia, serif;
+        }
+
+        .stat-simple { display: flex; align-items: center; margin-bottom: 5px; }
+        .stat-simple .stat-label-left { flex: 0 0 140px; font-size: 0.85rem; font-weight: 600; color: #2a1f36; font-family: Georgia, serif; }
+
+        .stat-valor { display: inline-flex; min-height: 18px; align-items: center; }
+
+        .circle-row { display: flex; gap: 2px; align-items: center; margin: 0 4px; }
+        .circle { 
+            width: 12px; 
+            height: 12px; 
+            border-radius: 50%; 
+            border: 1.5px solid #2a1f36; 
+            background-color: transparent; 
+            box-sizing: border-box; 
+            flex-shrink: 0; 
+        }
+
+        .lore-text {
+            font-family: Georgia, serif;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            color: #2c2233;
+            margin: 0;
+        }
+        .lore-text b { color: #1a1124; }
+
+        .recomendacion-box {
+            font-family: Georgia, serif;
+            border-left: 4px solid #5e3a78;
+            background-color: #e9dff2;
+            padding: 8px 10px;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .lista-rasgos {
+            margin: 0;
+            padding-left: 18px;
+            font-family: Georgia, serif;
+            font-size: 0.85rem;
+            color: #2c2233;
+            line-height: 1.5;
+        }
+        .lista-rasgos li { margin-bottom: 4px; }
+    </style>
+</head>
+<body>
+
+    <div style="max-width: 880px; margin: 0 auto;">
+        <a href="index.html#Personajes" class="btn-wiki"> Volver a personajes</a>
+    </div>
+
+    <div class="ficha-layout">
+        <header class="ficha-header">
+            <h1>Clase Media</h1>
+            <p>Aberrante | Nivel de peligrosidad alto</p>
+        </header>
+
+        <div class="basic-info-box">
+            <h2>Información Básica</h2>
+            <div class="basic-info-grid">
+                <p><b>Rasgo distintivo:</b> Dos pupilas por ojo</p>
+                <p><b>Rareza:</b> Es probable su apariencia, no tanto como los clase baja</p>
+                <p><b>Tamaño promedio:</b> 1.75 - 2.10 m</p>
+                <p><b>Peso promedio:</b> 72 - 108 kg</p>
+                <p><b>Origen:</b> Humanos que presentan características superiores al promedio convertidos en aberrantes por algunos clase Alta</p>
+                <p><b>Hábitat:</b> Ciudades, pueblos pequeños, zonas industriales</p>
+            </div>
+        </div>
+
+        <div class="main-columns">
+            <div class="left-col">
+                <div class="sheet-section">
+                    <h3>Estadísticas del Aberrante</h3>
+                    
+                    <div class="stat-simple">
+                        <span class="stat-label-left">Nivel de peligrosidad</span>
+                        <span class="stat-valor" data-valor="6.5" data-max="10"></span>
+                    </div>
+                    <div class="stat-simple">
+                        <span class="stat-label-left">Fuerza Física</span>
+                        <span class="stat-valor" data-valor="4" data-max="5"></span>
+                    </div>
+                    <div class="stat-simple">
+                        <span class="stat-label-left">Velocidad</span>
+                        <span class="stat-valor" data-valor="3.5" data-max="5"></span>
+                    </div>
+                    <div class="stat-simple">
+                        <span class="stat-label-left">Agresividad</span>
+                        <span class="stat-valor" data-valor="4" data-max="5"></span>
+                    </div>
+                    <div class="stat-simple">
+                        <span class="stat-label-left">Inteligencia</span>
+                        <span class="stat-valor" data-valor="3.5" data-max="5"></span>
+                    </div>
+                </div>
+
+                <div class="sheet-section">
+                    <h3>Puntos Débiles</h3>
+                    <ul class="lista-rasgos">
+                        <li><b>Alcance:</b> Un combatiente de media/larga distancia tiene ventajas sobre ellos</li>
+                        <li><b>Ira:</b> El desmembramiento de brazos o piernas hace que entre en un estado de ira, donde sus ataques son descontrolados y predecibles</li>
+						<li><b>Brechas:</b> Al ser más meticulosos suelen dejar una brecha tras algun ataque, situación ideal para contratacar</li>
+                    </ul>
+                </div>
+
+                <div class="sheet-section">
+                    <h3>Nivel de Amenaza para civiles</h3>
+                    <p class="lore-text">
+                        <b>Altamente letal:</b> Un grupo de civiles armados difícilmente sobrevive a un encuentro con un solo individuo, por lo que contra una manada la huida es la única opción viable<br>
+                        <b>Ataques coordinados:</b> Su capacidad para emboscar y cortar rutas de escape los hace especialmente peligrosos en calles estrechas o edificios<br>
+                    </p>
+                </div>
+            </div>
+
+            <div class="right-col">
+                <div class="sheet-section">
+                    <h3>Comportamiento y Contexto</h3>
+                    <p class="lore-text">
+                        Los aberrantes de clase media suelen cazar en <b>grupos coordinados</b> (de 2 a 5 individuos). A diferencia de los clase baja, muestran un comportamiento más táctico: tienden a emboscar, flanquear y aprovechar el terreno urbano o industrial. Pueden comunicarse entre sí mediante gruñidos y señales, coordinando ataques contra objetivos múltiples.
+                    </p>
+                </div>
+
+                <div class="sheet-section recomendacion-box">
+                    <h3>Recomendaciones para Enfrentarlos</h3>
+                    <ul class="lista-rasgos">
+                        <li><b>Atacar extremidades (principalmente las piernas):</b> Reduce su movilidad y puede desencadenar su estado de ira predecible</li>
+                        <li><b>Dividir la manada:</b> Separar al grupo y eliminarlos uno por uno para evitar que coordinen ataques</li>
+                        <li><b>Mantener distancia:</b> Un Exterminador con lanza o armas de fuego tiene una ventaja notoria sobre ellos</li>
+                        <li><b>Evitar el combate cuerpo a cuerpo prolongado:</b> Su fuerza física y resistencia superan a las de un humano común</li>
+                    </ul>
+                </div>
+
+                <div class="sheet-section">
+                    <h3>Notas de la Alianza</h3>
+                    <p class="lore-text">
+                        Clase intermedia creada por algunos aberrantes de clase alta a partir de humanos con características sobresalientes. Son menos comunes que los clase baja, pero representan un salto cualitativo importante en letalidad y coordinación.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function generarCirculos(valor, maximo) {
+            let html = '<div class="circle-row">';
+            for (let i = 1; i <= maximo; i++) {
+                if (valor >= i) {
+                    html += '<div class="circle" style="background-color: #3b2a4d;"></div>'; // Relleno morado oscuro
+                } else if (valor > i - 1) {
+                    let porcentaje = (valor - (i - 1)) * 100;
+                    html += `<div class="circle" style="background: linear-gradient(to right, #3b2a4d ${porcentaje}%, transparent ${porcentaje}%);"></div>`;
+                } else {
+                    html += '<div class="circle"></div>';
+                }
+            }
+            html += '</div>';
+            return html;
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            const elementos = document.querySelectorAll('.stat-valor');
+            elementos.forEach(el => {
+                const valor = parseFloat(el.getAttribute('data-valor'));
+                const maximo = parseFloat(el.getAttribute('data-max'));
+                if (!isNaN(valor) && !isNaN(maximo)) {
+                    el.innerHTML = generarCirculos(valor, maximo);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
