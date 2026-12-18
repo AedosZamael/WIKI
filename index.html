@@ -186,15 +186,19 @@
 		/* Marcadores del mapa*/
         .mapa-contenedor {
             position: relative;
-            display: inline-block;
-            width: 100%;
-            max-width: 1050px; /* Ajusta al ancho de tu mapa */
+            display: block;
+            width: fit-content;
+            max-width: 15px auto; /* Ajustar ancho*/
             margin: 15px auto;
+			line-height: 0;
         }
 
         /* Quitar efectos innecesarios del mapa*/
         .mapa-clickable {
-            width: 100%;
+            width: auto;
+			height: auto;
+			max-width: 100%;
+			max-height: calc(100vh - 180px);
             display: block;
             cursor: pointer;
             border-radius: 4px;
