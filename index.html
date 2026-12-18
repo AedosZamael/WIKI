@@ -14,11 +14,12 @@
             margin: 0;
             padding: 0; /*
             overflow-x: hidden;
+			zoom: 0.7;
         }
 
         /* Ajustes del contenedor*/
         .contenedor-principal {
-            max-width: 1050px;
+            max-width: 1500px;
             margin: 0 auto;
             padding: 20px; /*
             width: 100%;
@@ -229,6 +230,22 @@
             justify-content: center;
             align-items: center;
         }
+		
+		.mundo-fondo {
+			width: calc(100vw / 0.7);
+			position: relative;
+			left: 50%;
+			transform: translateX(-50%);
+			height: calc((100vh - 160px) / 0.7);
+			background-image: url('images/Mapa.png');
+			background-size: cover;
+			background-position: center center;
+			background-repeat: no-repeat;
+			border: none;
+			box-shadow: none;
+			margin-top: 10px;
+		
+		}
 
         .modal-contenido {
             background-color: #f4f4f4;
